@@ -17,3 +17,7 @@ Icon
 Network Trash Folder
 node_modules/
 Temporary Items
+dist/
+.env
+.env.*
+!.env.example

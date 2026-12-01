@@ -27,13 +27,14 @@
 - Each Scout patrol has a patrol leader and an assistant patrol leader selected from its Scouts; those positions may remain unassigned during planning.
 - Standing troop patrol membership is outside the application's scope.
 - Keep a reusable list of people for selecting participants across camps, with manual entry and CSV import for the MVP. Investigate TroopMaster integration separately; it is not a required source of truth.
-- Retain parent or guardian relationships with Scouts across camps so they do not need to be re-entered. Troop 55 has no women leaders; this is not an application restriction.
+- Retain parent or guardian relationships with Scouts across camps so they do not need to be re-entered. Troop 55 has never had and will not have women leaders; this is not an application restriction.
 - Adjustments to a reusable duty role for a camp apply only to that camp.
 - Later changes to a reusable duty role definition do not change camps already created.
 
 ## Confirmed: Outpost Camp Meal Assignments
 
 - Some attending adults are Rangers rather than Greybeards; adult status alone does not determine Greybeard membership.
+- Rangers and Greybeards have equal eligibility and rotation weight for Scout-patrol meal visits and staff duties. Rangers' separate patrol reflects where they live, not a different assignment category.
 - At Outpost Camp, SPL and ASPL are camp staff and do not belong to a patrol. They can participate in patrol meal visits.
 - The generator creates assignments that youth leaders can review and edit as the plan; there is no separate approval status.
 - The generator can create patrol cooking and cleanup duties for patrol leaders to review and edit.
