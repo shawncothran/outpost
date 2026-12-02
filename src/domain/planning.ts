@@ -47,10 +47,7 @@ export function getRecommendedVisitorTarget(outing: Outing, people: Person[]) {
     (patrol) => patrol.kind === "scout",
   ).length;
   if (!patrolCount) return 0;
-  const unavailableStaff = new Set([
-    ...(outing.excludedStaffIds ?? []),
-    ...(outing.eatingOnlyStaffIds ?? []),
-  ]);
+  const unavailableStaff = new Set([...(outing.eatingOnlyStaffIds ?? [])]);
   const preparedMeals = outing.meals.filter(
     (meal) => meal.service === "patrol-prepared",
   );
@@ -184,6 +181,7 @@ export function getPlanningIssues(
         const unavailable = new Set([
           ...(meal.absentPersonIds ?? []),
           ...(meal.visitorUnavailablePersonIds ?? []),
+          ...(outing.eatingOnlyStaffIds ?? []),
         ]);
         const visitorsAssignedToOtherPatrols = new Set(
           Object.entries(meal.visitorAssignments)

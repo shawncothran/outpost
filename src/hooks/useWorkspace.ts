@@ -6,12 +6,32 @@ import type { Outing, Person, UnitWorkspace } from "../domain/model";
 
 const STORAGE_KEY = "outpost:sample-workspace:v1";
 
+function migrateWorkspace(workspace: UnitWorkspace): UnitWorkspace {
+  return {
+    ...workspace,
+    outings: workspace.outings.map((outing) => {
+      const legacy = outing as Outing & { excludedStaffIds?: string[] };
+      const { excludedStaffIds = [], ...current } = legacy;
+      return {
+        ...current,
+        dutyExemptPersonIds: [
+          ...new Set([
+            ...(current.dutyExemptPersonIds ?? []),
+            ...excludedStaffIds,
+          ]),
+        ],
+      };
+    }),
+  };
+}
+
 function loadWorkspace(): UnitWorkspace {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const workspace = JSON.parse(saved) as UnitWorkspace;
-      if (workspace.people && workspace.outings?.length) return workspace;
+      if (workspace.people && workspace.outings?.length)
+        return migrateWorkspace(workspace);
     }
   } catch {
     try {
@@ -76,7 +96,13 @@ export function useWorkspace(remote?: RemoteUnit) {
           }
         | undefined;
       const outings = (outingsResult.data ?? []).map(
-        (row) => row.payload as Outing,
+        (row) =>
+          migrateWorkspace({
+            unitName: remote.unitName,
+            people: [],
+            outings: [row.payload as Outing],
+            activeOutingId: (row.payload as Outing).id,
+          }).outings[0],
       );
       const loaded =
         rosterResult.data || outings.length

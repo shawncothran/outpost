@@ -6,7 +6,7 @@ const sampleSheets = {
   patrolRoster:
     "SPL/ASPL\tFalcons\tOwls\nYouth SPL\tScout One\tScout Two\nYouth ASPL\t\tScout Three",
   referenceData:
-    "Meals\tStaff Roles\tScout Roles\tLatrine Days\tExcluded Staff\tEating Only Staff\tPatrol Names\nSunday Dinner\tHead Cook\tCook\tMonday\tAdult Gone\tAdult Meals\tFalcons\nWednesday Dinner\tAsst. Cook\tWater Man\tTuesday\t\t\tOwls",
+    "Meals\tStaff Roles\tScout Roles\tLatrine Days\tExcluded Staff\tEating Only Staff\tPatrol Names\nSunday Dinner\tHead Cook\tCook\tMonday\tAdult One\tAdult Meals\tFalcons\nWednesday Dinner\tAsst. Cook\tWater Man\tTuesday\t\t\tOwls",
 };
 
 describe("Google Sheets snapshot import", () => {
@@ -47,8 +47,11 @@ describe("Google Sheets snapshot import", () => {
       ),
     ).toBe(true);
     expect(outing.latrineDays).toEqual(["Monday", "Tuesday"]);
-    expect(outing.excludedStaffIds).toHaveLength(0);
+    expect(outing.dutyExemptPersonIds).toHaveLength(1);
     expect(outing.eatingOnlyStaffIds).toHaveLength(1);
+    expect(outing.dutyExemptPersonIds).toContain(
+      result.workspace.people.find((person) => person.name === "Adult One")?.id,
+    );
     expect(outing.dutyRoles.map((role) => role.name)).toContain("Asst. Cook");
   });
 

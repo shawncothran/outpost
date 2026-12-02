@@ -93,7 +93,7 @@ export type Outing = {
   equipment: EquipmentItem[];
   latrineDays?: string[];
   latrineAssignments?: LatrineAssignment[];
-  excludedStaffIds?: string[];
+  dutyExemptPersonIds?: string[];
   eatingOnlyStaffIds?: string[];
   lockedSections: string[];
   visitorTarget: number;

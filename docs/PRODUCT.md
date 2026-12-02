@@ -35,6 +35,8 @@
 
 - Some attending adults are Rangers rather than Greybeards; adult status alone does not determine Greybeard membership.
 - Rangers and Greybeards have equal eligibility and rotation weight for Scout-patrol meal visits and staff duties. Rangers' separate patrol reflects where they live, not a different assignment category.
+- A planner can mark a staff member as Attend only: they remain present and eligible for patrol meal visits but are exempt from staff jobs and latrine duty.
+- Import the historical Excluded Staff column as Attend only; Eating Only Staff remain out of jobs and patrol visits while still attending camp meals.
 - At Outpost Camp, SPL and ASPL are camp staff and do not belong to a patrol. They can participate in patrol meal visits.
 - The generator creates assignments that youth leaders can review and edit as the plan; there is no separate approval status.
 - The generator can create patrol cooking and cleanup duties for patrol leaders to review and edit.
@@ -76,7 +78,7 @@ The visitor target alone does not establish youth protection compliance. Verify 
 ## Confirmed: Outpost Camp Latrine Duty
 
 - Assign one Scout patrol and one staff member to latrine duty for each day; adults participate as staff, not as the patrol assignment.
-- Prefer Rangers for the staff assignment, followed by Greybeards.
+- Select latrine staff randomly from eligible adults and Rangers, while preferring an even workload. There is no category priority.
 - Prefer to distribute latrine duty evenly across Scout patrols and available staff; assignments remain editable.
 
 ## Confirmed: Offline Use
@@ -100,6 +102,14 @@ The visitor target alone does not establish youth protection compliance. Verify 
 ## Confirmed: Planning Dashboard
 
 - Show a list of items needing attention without calculating a completion percentage.
+
+## Proposed Extension: Handbook Builder
+
+- Generate an outing handbook from existing outing data plus optional editable narrative sections; do not re-enter patrols, meals, or assignments as prose.
+- For Outpost, candidate narrative sections include staff positions and responsibilities, daily routines, class/program schedule, and campfire plans.
+- After roster and patrol setup, offer an optional, skippable review of missing handbook materials instead of blocking the outing workflow.
+- Provide an editable document export and a print-ready PDF. Handbook templates are copied into an outing so changes to a reusable template do not rewrite older handbooks.
+- Keep official safety policies, medical information, emergency-contact records, and permission forms out of the generated handbook workflow.
 
 ## Working Assumptions
 

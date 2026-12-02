@@ -333,21 +333,21 @@ export function PeoplePanel({
   };
   const setStaffParticipation = (
     personId: string,
-    value: "available" | "eating-only" | "excluded",
+    value: "available" | "eating-only" | "attend-only",
   ) =>
     onOutingChange({
       ...outing,
-      excludedStaffIds:
-        value === "excluded"
+      dutyExemptPersonIds:
+        value === "attend-only"
           ? [
               ...new Set([
-                ...(outing.excludedStaffIds ?? []).filter(
+                ...(outing.dutyExemptPersonIds ?? []).filter(
                   (id) => id !== personId,
                 ),
                 personId,
               ]),
             ]
-          : (outing.excludedStaffIds ?? []).filter((id) => id !== personId),
+          : (outing.dutyExemptPersonIds ?? []).filter((id) => id !== personId),
       eatingOnlyStaffIds:
         value === "eating-only"
           ? [
@@ -523,8 +523,8 @@ export function PeoplePanel({
                     </span>
                     <select
                       value={
-                        outing.excludedStaffIds?.includes(person.id)
-                          ? "excluded"
+                        outing.dutyExemptPersonIds?.includes(person.id)
+                          ? "attend-only"
                           : outing.eatingOnlyStaffIds?.includes(person.id)
                             ? "eating-only"
                             : "available"
@@ -533,13 +533,13 @@ export function PeoplePanel({
                         setStaffParticipation(
                           person.id,
                           event.target.value as
-                            "available" | "eating-only" | "excluded",
+                            "available" | "eating-only" | "attend-only",
                         )
                       }
                     >
                       <option value="available">Available</option>
                       <option value="eating-only">Eating only</option>
-                      <option value="excluded">Excluded</option>
+                      <option value="attend-only">No jobs · visits OK</option>
                     </select>
                   </label>
                 )}
@@ -851,7 +851,9 @@ export function MealsPanel({ workspace, outing, onOutingChange }: MealsProps) {
     useState<Meal["service"]>("patrol-prepared");
   const staff = workspace.people.filter(
     (person) =>
-      STAFF_KINDS.has(person.kind) && outing.attendeeIds.includes(person.id),
+      STAFF_KINDS.has(person.kind) &&
+      outing.attendeeIds.includes(person.id) &&
+      !outing.eatingOnlyStaffIds?.includes(person.id),
   );
   const scoutPatrols = outing.patrols.filter(
     (patrol) => patrol.kind === "scout",
@@ -2196,7 +2198,7 @@ export function LatrinePanel({
     (person) =>
       (person.kind === "ranger" || person.kind === "adult") &&
       outing.attendeeIds.includes(person.id) &&
-      !outing.excludedStaffIds?.includes(person.id) &&
+      !outing.dutyExemptPersonIds?.includes(person.id) &&
       !outing.eatingOnlyStaffIds?.includes(person.id),
   );
   const assignments = outing.latrineAssignments ?? [];
@@ -2244,8 +2246,8 @@ export function LatrinePanel({
           <p className="eyebrow">Daily camp job</p>
           <h2>One patrol, one staff member</h2>
           <p className="helper-copy">
-            Patrols rotate through the day. Prefer Rangers for the staff slot,
-            then Greybeards.
+            Patrols rotate through the day. Any adult staff member or Ranger may
+            be selected; the rota balances workload and randomizes ties.
           </p>
         </div>
         <button className="primary-button" type="button" onClick={onGenerate}>

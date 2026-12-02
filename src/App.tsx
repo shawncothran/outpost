@@ -3,8 +3,8 @@ import {
   Backpack,
   CalendarDays,
   ClipboardList,
-  Droplets,
   Download,
+  Droplets,
   FileText,
   LayoutDashboard,
   Plus,
@@ -15,37 +15,37 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import InstallControl from "./components/InstallControl";
-import SheetsImportWizard from "./components/SheetsImportWizard";
-import {
-  DutiesPanel,
-  EquipmentPanel,
-  MealsPanel,
-  OverviewPanel,
-  PeoplePanel,
-  PlanPanel,
-  PatrolsPanel,
-  LatrinePanel,
-} from "./components/PlannerViews";
-import { getPlanningIssues } from "./domain/planning";
-import { deletePersonFromWorkspace } from "./domain/people";
-import type { Outing, UnitWorkspace } from "./domain/model";
-import { generateSuggestions } from "./domain/suggestions";
-import type { SheetImportResult } from "./domain/sheetsImport";
-import { createEmptyOuting } from "./domain/emptyWorkspace";
-import { useWorkspace } from "./hooks/useWorkspace";
-import { supabaseConfigIncomplete, supabaseConfigured } from "./lib/supabase";
-import {
-  fetchUnitMemberships,
-  useSupabaseAuth,
-  type UnitMembership,
-} from "./hooks/useSupabaseAuth";
 import {
   GoogleSignInScreen,
   LoadingScreen,
   NoUnitAccessScreen,
   WorkspaceErrorScreen,
 } from "./components/AccessScreens";
+import InstallControl from "./components/InstallControl";
+import {
+  DutiesPanel,
+  EquipmentPanel,
+  LatrinePanel,
+  MealsPanel,
+  OverviewPanel,
+  PatrolsPanel,
+  PeoplePanel,
+  PlanPanel,
+} from "./components/PlannerViews";
+import SheetsImportWizard from "./components/SheetsImportWizard";
+import { createEmptyOuting } from "./domain/emptyWorkspace";
+import type { Outing, UnitWorkspace } from "./domain/model";
+import { deletePersonFromWorkspace } from "./domain/people";
+import { getPlanningIssues } from "./domain/planning";
+import type { SheetImportResult } from "./domain/sheetsImport";
+import { generateSuggestions } from "./domain/suggestions";
+import {
+  fetchUnitMemberships,
+  useSupabaseAuth,
+  type UnitMembership,
+} from "./hooks/useSupabaseAuth";
+import { useWorkspace } from "./hooks/useWorkspace";
+import { supabaseConfigIncomplete, supabaseConfigured } from "./lib/supabase";
 
 const sections = [
   {

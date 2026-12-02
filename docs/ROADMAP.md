@@ -22,7 +22,14 @@
 - [ ] Verify membership revocation and RLS behavior against a live Supabase project.
 - [ ] Agree privacy/retention terms, export semantics, independent backups, and complete a restore drill before real-data pilot.
 
-## M2 · Pilot usability and field test
+## M2 · Handbook output (candidate extension)
+
+- [ ] Reuse outing data to generate handbook sections without duplicating structured assignments as prose.
+- [ ] Add reusable unit narrative templates copied into each outing.
+- [ ] Offer an optional missing-materials review and editable DOCX plus print-ready PDF.
+- [ ] Confirm scope and contents against the current Outpost staff manual.
+
+## M3 · Pilot usability and field test
 
 - [ ] Validate scheduling output with Troop 55 leadership and youth leaders.
 - [ ] Validate PWA installation on iOS Safari and Android Chrome.

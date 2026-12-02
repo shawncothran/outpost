@@ -24,8 +24,8 @@ export function generateSuggestions(outing: Outing, people: Person[]): Outing {
   const scoutPatrols = outing.patrols.filter(
     (patrol) => patrol.kind === "scout",
   );
-  const excludedStaff = new Set([
-    ...(outing.excludedStaffIds ?? []),
+  const dutyExemptStaff = new Set([
+    ...(outing.dutyExemptPersonIds ?? []),
     ...(outing.eatingOnlyStaffIds ?? []),
   ]);
   const rolesById = new Map(outing.dutyRoles.map((role) => [role.id, role]));
@@ -98,7 +98,8 @@ export function generateSuggestions(outing: Outing, people: Person[]): Outing {
             (person) =>
               attending.has(person.id) &&
               (scope === "staff"
-                ? STAFF_KINDS.has(person.kind) && !excludedStaff.has(person.id)
+                ? STAFF_KINDS.has(person.kind) &&
+                  !dutyExemptStaff.has(person.id)
                 : person.kind === "scout" &&
                   scoutPatrols
                     .find((patrol) => patrol.id === patrolId)
@@ -171,7 +172,7 @@ export function generateSuggestions(outing: Outing, people: Person[]): Outing {
     const eligible = people.filter(
       (person) =>
         STAFF_KINDS.has(person.kind) &&
-        !excludedStaff.has(person.id) &&
+        !outing.eatingOnlyStaffIds?.includes(person.id) &&
         outing.attendeeIds.includes(person.id) &&
         !meal.absentPersonIds?.includes(person.id) &&
         !meal.visitorUnavailablePersonIds?.includes(person.id) &&
@@ -295,18 +296,21 @@ export function generateSuggestions(outing: Outing, people: Person[]): Outing {
         (person) =>
           (person.kind === "ranger" || person.kind === "adult") &&
           outing.attendeeIds.includes(person.id) &&
-          !excludedStaff.has(person.id),
+          !dutyExemptStaff.has(person.id),
       );
-      candidates.sort((left, right) => {
-        const leftRanger = left.kind === "ranger" ? 0 : 1;
-        const rightRanger = right.kind === "ranger" ? 0 : 1;
-        return (
-          leftRanger - rightRanger ||
-          (staffCounts.get(left.id) ?? 0) - (staffCounts.get(right.id) ?? 0) ||
-          left.name.localeCompare(right.name)
-        );
-      });
-      const staff = candidates[0];
+      const minStaffAssignments = candidates.length
+        ? Math.min(
+            ...candidates.map((person) => staffCounts.get(person.id) ?? 0),
+          )
+        : 0;
+      const leastAssignedStaff = candidates.filter(
+        (person) => (staffCounts.get(person.id) ?? 0) === minStaffAssignments,
+      );
+      const staff = leastAssignedStaff.length
+        ? leastAssignedStaff[
+            Math.floor(Math.random() * leastAssignedStaff.length)
+          ]
+        : undefined;
       if (patrol)
         patrolCounts.set(patrol.id, (patrolCounts.get(patrol.id) ?? 0) + 1);
       if (staff)

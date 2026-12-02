@@ -55,7 +55,7 @@ export function deletePersonFromWorkspace(
           ? { ...assignment, staffId: null }
           : assignment,
       ),
-      excludedStaffIds: outing.excludedStaffIds?.filter(
+      dutyExemptPersonIds: outing.dutyExemptPersonIds?.filter(
         (id) => id !== personId,
       ),
       eatingOnlyStaffIds: outing.eatingOnlyStaffIds?.filter(

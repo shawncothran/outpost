@@ -232,7 +232,7 @@ export function importSpreadsheetSnapshot(
   const eatingOnlyNames = new Set(
     (references.get("eating only staff") ?? []).map(normalize),
   );
-  const excludedStaffIds = adults
+  const dutyExemptPersonIds = adults
     .filter((person) => excludedNames.has(normalize(person.name)))
     .map((person) => person.id);
   const eatingOnlyStaffIds = adults
@@ -257,7 +257,7 @@ export function importSpreadsheetSnapshot(
     equipment: [],
     latrineDays: references.get("latrine days") ?? [],
     latrineAssignments: [],
-    excludedStaffIds,
+    dutyExemptPersonIds,
     eatingOnlyStaffIds,
     lockedSections: [],
     visitorTarget: 2,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   getMealServingCount,
   getPlanningIssues,
@@ -203,12 +203,12 @@ describe("planning summary", () => {
     expect(getRecommendedVisitorTarget(outing, workspace.people)).toBe(0);
   });
 
-  it("keeps excluded and eating-only staff out of generated assignments", () => {
+  it("keeps attend-only adults out of jobs but eligible for patrol visits", () => {
     const workspace = createSampleWorkspace();
     const outing = workspace.outings.find(
       (item) => item.id === "outpost-2027",
     )!;
-    outing.excludedStaffIds = ["adult-1"];
+    outing.dutyExemptPersonIds = ["adult-1"];
     outing.eatingOnlyStaffIds = ["adult-2"];
     const result = generateSuggestions(outing, workspace.people);
 
@@ -224,8 +224,15 @@ describe("planning summary", () => {
         result.meals.flatMap((meal) => Object.values(meal.visitorAssignments)),
       )
         .flat()
-        .some((personId) => personId === "adult-1" || personId === "adult-2"),
+        .some((personId) => personId === "adult-2"),
     ).toBe(false);
+    expect(
+      Object.values(
+        result.meals.flatMap((meal) => Object.values(meal.visitorAssignments)),
+      )
+        .flat()
+        .some((personId) => personId === "adult-1"),
+    ).toBe(true);
   });
 
   it("overrides duty coverage for one patrol without changing other patrols", () => {
@@ -298,27 +305,25 @@ describe("planning summary", () => {
     ).toBe(true);
   });
 
-  it("assigns each latrine day to one Scout patrol and an available Ranger first", () => {
+  it("randomizes latrine staff among equally available adults and Rangers", () => {
     const workspace = createSampleWorkspace();
     const outing = workspace.outings.find(
       (item) => item.id === "outpost-2027",
     )!;
-    const result = generateSuggestions(outing, workspace.people);
+    outing.latrineDays = ["Monday"];
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const adultSelected = generateSuggestions(outing, workspace.people)
+      .latrineAssignments?.[0].staffId;
+    vi.spyOn(Math, "random").mockReturnValue(0.999);
+    const rangerSelected = generateSuggestions(outing, workspace.people)
+      .latrineAssignments?.[0].staffId;
+    vi.restoreAllMocks();
 
-    expect(result.latrineAssignments).toHaveLength(5);
     expect(
-      result.latrineAssignments?.every(
-        (assignment) => assignment.patrolId && assignment.staffId,
-      ),
-    ).toBe(true);
+      workspace.people.find((person) => person.id === adultSelected)?.kind,
+    ).toBe("adult");
     expect(
-      result.latrineAssignments
-        ?.slice(0, 2)
-        .every(
-          (assignment) =>
-            workspace.people.find((person) => person.id === assignment.staffId)
-              ?.kind === "ranger",
-        ),
-    ).toBe(true);
+      workspace.people.find((person) => person.id === rangerSelected)?.kind,
+    ).toBe("ranger");
   });
 });
